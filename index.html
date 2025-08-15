@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmianuSnapchat</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FACC15'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17h2v-2h-2v2zm2.95-6.67l-.7-.7c-1.8-1.8-2.65-3.04-2.65-4.43 0-.94.75-1.57 1.57-1.57.82 0 1.5.64 1.5 1.46h2c0-2.31-1.72-4-3.5-4-2.29 0-4 1.55-4 4.38 0 1.63.95 2.93 2.78 4.7l.7.7c.39.39.62.92.62 1.48V16h2v-2.5c0-.57-.23-1.1-.62-1.48z'/%3E%3C/svg%3E" type="image/svg+xml">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        snapYellow: '#FFEC01',
+                        snapBlue: '#007FFF',
+                        snapRed: '#FF0000',
+                        snapGreen: '#00FF00',
+                        darkPurple: '#2C0735',
+                        lightPurple: '#5A2A70',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: 0 },
+                            '100%': { opacity: 1 },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(100%)', opacity: 0 },
+                            '100%': { transform: 'translateY(0)', opacity: 1 },
+                        },
+                        slideDown: {
+                            '0%': { transform: 'translateY(-100%)', opacity: 0 },
+                            '100%': { transform: 'translateY(0)', opacity: 1 },
+                        },
+                        popIn: {
+                            '0%': { transform: 'scale(0.8)', opacity: 0 },
+                            '100%': { transform: 'scale(1)', opacity: 1 },
+                        },
+                        pulseYellow: {
+                            '0%, 100%': { backgroundColor: '#FFEC01' },
+                            '50%': { backgroundColor: '#FFD700' },
+                        },
+                        spin: {
+                            from: { transform: 'rotate(0deg)' },
+                            to: { transform: 'rotate(360deg)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' },
+                        },
+                        scaleBounce: {
+                            '0%': { transform: 'scale(1)' },
+                            '25%': { transform: 'scale(1.05)' },
+                            '50%': { transform: 'scale(0.95)' },
+                            '75%': { transform: 'scale(1.02)' },
+                            '100%': { transform: 'scale(1)' },
+                        },
+                    },
+                    animation: {
+                        fadeIn: 'fadeIn 0.5s ease-out forwards',
+                        slideUp: 'slideUp 0.5s ease-out forwards',
+                        slideDown: 'slideDown 0.5s ease-out forwards',
+                        popIn: 'popIn 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards',
+                        pulseYellow: 'pulseYellow 2s ease-in-out infinite',
+                        spin: 'spin 1s linear infinite',
+                        shimmer: 'shimmer 1.5s infinite linear',
+                        wiggle: 'wiggle 1s ease-in-out infinite',
+                        scaleBounce: 'scaleBounce 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+                    },
+                    transitionProperty: {
+                        'height': 'height',
+                        'spacing': 'margin, padding',
+                    },
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient-to-br from-darkPurple via-lightPurple to-indigo-900 min-h-screen text-white font-sans antialiased flex flex-col items-center justify-center p-4">
+
+    <!-- Auth Section -->
+    <section id="auth-section" class="w-full max-w-md bg-gradient-to-br from-purple-800 to-indigo-900 rounded-3xl shadow-2xl p-8 transform transition-all duration-500 ease-in-out scale-100 opacity-100 hidden">
+        <h1 class="text-4xl font-extrabold text-center text-snapYellow mb-8 tracking-tight drop-shadow-lg">OmianuSnapchat</h1>
+        
+        <div id="auth-forms" class="flex flex-col gap-6">
+            <div class="flex flex-col gap-4">
+                <input type="email" id="email" placeholder="Email" class="p-4 rounded-xl bg-white/10 border border-snapYellow/30 text-white placeholder-white/70 focus:ring-2 focus:ring-snapYellow focus:outline-none transition duration-300">
+                <input type="password" id="password" placeholder="Password" class="p-4 rounded-xl bg-white/10 border border-snapYellow/30 text-white placeholder-white/70 focus:ring-2 focus:ring-snapYellow focus:outline-none transition duration-300">
+            </div>
+            
+            <div class="flex flex-col gap-3">
+                <button id="signup-btn" class="w-full bg-snapYellow text-darkPurple font-bold py-3 rounded-xl shadow-lg hover:shadow-xl hover:bg-yellow-400 transition duration-300 ease-in-out transform hover:scale-105 active:scale-95">
+                    Sign Up
+                </button>
+                <button id="login-btn" class="w-full bg-blue-500 text-white font-bold py-3 rounded-xl shadow-lg hover:shadow-xl hover:bg-blue-600 transition duration-300 ease-in-out transform hover:scale-105 active:scale-95">
+                    Login
+                </button>
+            </div>
+
+            <div class="relative flex items-center justify-center my-6">
+                <div class="absolute inset-0 flex items-center">
+                    <div class="w-full border-t border-gray-600"></div>
+                </div>
+                <div class="relative bg-gradient-to-br from-purple-800 to-indigo-900 px-4 text-sm text-gray-400">OR</div>
+            </div>
+
+            <button id="google-login-btn" class="w-full bg-red-600 text-white font-bold py-3 rounded-xl shadow-lg hover:shadow-xl hover:bg-red-700 transition duration-300 ease-in-out transform hover:scale-105 active:scale-95 flex items-center justify-center gap-3">
+                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.4H24v7.2h10.5C33.7 30.6 30.7 33 24 33c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.5 0 6.5 1.5 8.7 3.7l5.1-5.1C35.9 3.7 30.3 0 24 0 10.8 0 0 10.8 0 24s10.8 24 24 24c13.2 0 24-10.8 24-24 0-1.7-.2-3.3-.6-4.9z"/><path fill="#FF3D00" d="M6 24c0-2.4.4-4.7 1.1-6.9L2.8 13.3C1.1 16.6 0 20.2 0 24s1.1 7.4 2.8 10.7l4.3-3.8C6.4 28.7 6 26.4 6 24z"/><path fill="#4CAF50" d="M24 48c6.6 0 12-5.4 12-12s-5.4-12-12-12c-3.5 0-6.5 1.5-8.7 3.7l-5.1 5.1C12.1 44.3 17.7 48 24 48z"/><path fill="#1976D2" d="M43.6 20.4H24v7.2h10.5c-1.3 2.9-4.2 5.2-7.5 5.2-4.5 0-8.2-3.7-8.2-8.2s3.7-8.2 8.2-8.2c2.8 0 5.2 1.4 6.7 3.5l5.1-5.1C38.3 8.3 32.4 5 24 5c-6.6 0-12 5.4-12 12s5.4 12 12 12c4.7 0 8.8-2.6 11-6.4z"/></svg>
+                Sign in with Google
+            </button>
+            <p id="auth-error" class="text-red-400 text-center mt-4 text-sm hidden"></p>
+        </div>
+    </section>
+
+    <!-- App Section -->
+    <section id="app-section" class="w-full max-w-4xl bg-gradient-to-br from-purple-800 to-indigo-900 rounded-3xl shadow-2xl p-4 md:p-8 flex flex-col gap-6 transform transition-all duration-500 ease-in-out scale-0 opacity-0 relative overflow-hidden hidden">
+        <!-- Header -->
+        <header class="flex justify-between items-center pb-4 border-b border-white/20">
+            <h1 class="text-2xl md:text-3xl font-extrabold text-snapYellow tracking-tight drop-shadow-lg">OmianuSnapchat</h1>
+            <div class="flex items-center gap-3">
+                <span id="user-display-name" class="text-white/80 text-sm md:text-base font-medium"></span>
+                <button id="logout-btn" class="bg-red-500 text-white px-3 py-1 rounded-full text-xs md:text-sm font-semibold hover:bg-red-600 transition duration-200">Logout</button>
+            </div>
+        </header>
+
+        <!-- Upload Section -->
+        <div class="flex flex-col md:flex-row items-center gap-4 bg-white/10 rounded-2xl p-4 shadow-inner">
+            <label for="snap-input" class="flex flex-col items-center justify-center bg-snapYellow text-darkPurple rounded-full p-4 cursor-pointer hover:bg-yellow-400 transition-all duration-300 transform hover:scale-105 active:scale-95 group relative overflow-hidden">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 md:h-10 md:w-10 group-hover:animate-wiggle" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15.5V11h-2v2.5H7.5V11H6v4.5h1.5V14h2v1.5H11zM18 17h-2v-4h-3V8h2v3h2V8h2v9z"/>
+                </svg>
+                <input type="file" id="snap-input" accept="image/*,video/*" class="hidden">
+                <span class="absolute inset-0 bg-yellow-500 opacity-0 group-hover:opacity-20 transition-opacity duration-300 animate-shimmer-off"></span>
+            </label>
+            <div class="flex-grow flex flex-col justify-center w-full md:w-auto">
+                <p id="snap-preview-name" class="text-white/70 text-sm md:text-base italic mb-2">No file chosen.</p>
+                <button id="upload-snap-btn" class="bg-blue-500 text-white font-semibold py-2 px-6 rounded-full hover:bg-blue-600 transition duration-300 transform hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                    Upload Snap
+                </button>
+            </div>
+            <div id="upload-progress-container" class="w-full md:w-48 bg-gray-700 rounded-full h-3 md:h-4 overflow-hidden relative hidden">
+                <div id="upload-progress-bar" class="bg-green-500 h-full rounded-full transition-all duration-300 ease-out" style="width: 0%;"></div>
+                <span id="upload-progress-text" class="absolute inset-0 flex items-center justify-center text-xs text-white">0%</span>
+            </div>
+        </div>
+
+        <!-- Snap Feed -->
+        <div class="flex flex-col gap-4">
+            <h2 class="text-2xl font-bold text-snapYellow mb-2">Recent Snaps</h2>
+            <div id="snap-feed" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Snaps will be loaded here -->
+                <div id="loading-snaps" class="col-span-full flex justify-center items-center py-8">
+                    <div class="w-12 h-12 border-4 border-t-4 border-yellow-500 border-solid rounded-full animate-spin"></div>
+                    <p class="ml-4 text-gray-400">Loading snaps...</p>
+                </div>
+                <p id="no-snaps-message" class="col-span-full text-center text-gray-400 hidden">No snaps yet! Be the first to share one.</p>
+            </div>
+        </div>
+
+        <!-- Snap Full View Modal -->
+        <div id="snap-modal" class="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50 p-4 hidden animate-fadeIn">
+            <div class="relative w-full max-w-lg max-h-full rounded-xl overflow-hidden shadow-2xl animate-popIn">
+                <div id="snap-modal-content" class="w-full h-full flex items-center justify-center bg-gray-900 relative">
+                    <!-- Media will be loaded here -->
+                    <video id="modal-video" src="" controls class="max-w-full max-h-full object-contain hidden"></video>
+                    <img id="modal-image" src="" alt="Snap" class="max-w-full max-h-full object-contain hidden">
+                    <div id="modal-loading" class="absolute inset-0 flex items-center justify-center bg-gray-900/80 hidden">
+                        <div class="w-10 h-10 border-4 border-t-4 border-snapYellow border-solid rounded-full animate-spin"></div>
+                    </div>
+                    <div id="timer-overlay" class="absolute top-4 right-4 bg-black/70 text-white text-lg font-bold px-3 py-1 rounded-full flex items-center gap-2 z-10">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.7z"/></svg>
+                        <span id="timer-countdown">10</span>s
+                    </div>
+                </div>
+                <button id="close-modal-btn" class="absolute top-4 left-4 bg-white/20 hover:bg-white/40 text-white rounded-full p-2 transition duration-200 z-10">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast-container" class="fixed bottom-4 right-4 flex flex-col gap-2 z-50">
+            <!-- Toasts will be appended here -->
+        </div>
+
+    </section>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.1.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.1.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.1.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.1.0/firebase-storage-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

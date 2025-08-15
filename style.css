@@ -1,0 +1,124 @@
+/* Custom CSS for OmianuSnapchat beyond Tailwind */
+
+/* Body & Root styles */
+body {
+    font-family: 'Inter', sans-serif; /* A modern, clean sans-serif font */
+    display: flex; /* Ensure body uses flex for centering the main sections */
+    flex-direction: column;
+    min-height: 100vh; /* Full viewport height */
+    justify-content: center; /* Center content vertically */
+    align-items: center; /* Center content horizontally */
+    background: linear-gradient(to bottom right, #2C0735, #5A2A70, #4A0E63); /* Deeper, richer gradient */
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite; /* Subtle background animation */
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Scrollbar styles for better aesthetics */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #333; /* Dark track */
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #FFEC01; /* Snapchat yellow thumb */
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #FFD700; /* Darker yellow on hover */
+}
+
+/* General Link/Button Focus styles */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+label:focus-visible {
+    outline: 2px solid #FFEC01; /* Yellow outline for accessibility */
+    outline-offset: 2px;
+    border-radius: 6px; /* Slightly rounded outline */
+}
+
+/* Custom animation for shimmer effect on hover */
+.group:hover .animate-shimmer-off {
+    animation: shimmer 1.5s infinite linear;
+    opacity: 0.2; /* Make it visible on hover */
+    background: linear-gradient(to right, transparent 0%, rgba(255,255,255,0.2) 50%, transparent 100%);
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+    background-position: -200% 0;
+}
+
+/* Styles for snap cards */
+.snap-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+    will-change: transform, box-shadow, opacity;
+}
+
+.snap-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+.snap-card-media {
+    width: 100%;
+    height: 200px; /* Fixed height for consistency in feed */
+    object-fit: cover; /* Cover the area, crop if necessary */
+    border-radius: 12px; /* Match card border radius */
+}
+
+/* Specific styling for the upload button pulse animation */
+#upload-snap-btn.pulse-active {
+    animation: pulseYellow 1s ease-in-out infinite;
+}
+
+/* Custom fade in/out for modals/sections */
+.animate-fadeIn { animation: fadeIn 0.3s ease-out forwards; }
+.animate-popIn { animation: popIn 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards; }
+.animate-fadeOut { animation: fadeOut 0.3s ease-out forwards; } /* Add a fadeOut keyframe if not already defined in Tailwind config */
+
+/* Define fadeOut if not in Tailwind config */
+@keyframes fadeOut {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.9); }
+}
+
+/* Additional responsive adjustments for smaller screens */
+@media (max-width: 640px) {
+    #auth-section, #app-section {
+        padding: 1.5rem; /* Reduce padding on small screens */
+        border-radius: 1.5rem; /* Slightly smaller border radius */
+    }
+
+    #app-section header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    #user-display-name {
+        font-size: 0.875rem; /* Smaller text for username */
+    }
+
+    #logout-btn {
+        padding: 0.25rem 0.75rem; /* Smaller padding for logout button */
+        font-size: 0.75rem;
+    }
+
+    .snap-card-media {
+        height: 160px; /* Adjust snap card media height for small screens */
+    }
+
+    #snap-modal-content {
+        padding: 0; /* Remove padding from modal content */
+    }
+}
